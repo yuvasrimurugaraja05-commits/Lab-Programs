@@ -1,0 +1,236 @@
+Prg1
+graph={
+    '5':['3','7'],
+    '3':['2','4'],
+    '7':['8'],
+    '2':[],
+    '4':['8'],
+    '8':[]}
+visited=set()
+def dfs(visited,graph,node):
+    if node not in visited:
+        print(node)
+        visited.add(node)
+    for neighbour in graph[node]:
+        dfs(visited,graph,neighbour)
+print("Following is the Depth First Search")
+dfs(visited,graph,'5')
+
+Prg 2
+graph={
+    '5':['3','7'],
+    '3':['2','4'],
+    '7':['8'],
+    '2':[],
+    '4':['8'],
+    '8':[]}
+visited=[]
+queue=[]
+def bfs(visited,graph,node):
+    visited.append(node)
+    queue.append(node)
+    while queue:
+        m=queue.pop(0)
+        print(m,end=" ")
+        for neighbour in graph[m]:
+            if neighbour not in visited:
+                visited.append(neighbour)
+                queue.append(neighbour)
+print("Following is the BFS")
+bfs(visited,graph,'5')
+
+Prg 3
+def solve(b,r):
+    if r==4:
+        return True
+    for c in range(4):
+        if all (b[i]!=c and abs(b[i]-c)!=r-i for i in range(r)):
+            b[r]=c
+            if solve(b,r+1):
+                return True
+    return False
+b=[-1]*4
+solve(b,0)
+for i in range(4):
+    print([1 if b[i]==j else 0 for j in range(4)])
+
+Prg 4
+def tower_of_hanoi(n, source, auxiliary, target):
+    if n == 1:
+        print(f"Move disk 1 from {source} to {target}")
+        return
+    tower_of_hanoi(n - 1, source, target, auxiliary)
+    print(f"Move disk {n} from {source} to {target}")
+    tower_of_hanoi(n - 1, auxiliary, source, target)
+tower_of_hanoi(3, "A", "B", "C")
+
+Prg 5
+import random
+import matplotlib.pyplot as plt
+import numpy as np
+def f(x):return -(x-3)**2+9
+def hill_climb(iters=1000,step=0.1):
+    x,path=random.uniform(-10,10),[]
+    for _ in range(iters):
+        nx=x+random.uniform(-step,step)
+        if f(nx)>f(x):x=nx
+        path.append(x)
+    return x,f(x),path
+best_x,best_val,path=hill_climb()
+x=np.linspace(-10,10,400)
+plt.plot(x,f(x),'b-',label="f(x)")
+plt.plot(path,[f(p) for p in path],'ro-',label="path")
+plt.scatter(best_x,best_val,c="g",s=80,label="best")
+plt.legend();plt.show()
+
+Prg6
+import heapq
+def astar(start, goal, graph, heuristic):
+  open_list = [(heuristic[start], 0, start, [start])]
+  visited = set()
+  while open_list:
+    f, g, node, path = heapq.heappop(open_list)
+    if node == goal:
+      return path, g
+    if node in visited:
+      continue
+    visited.add(node)
+    for neighbour, cost in graph[node]:
+      if neighbour not in visited:
+        g_new = g + cost
+        f_new = g_new + heuristic[neighbour]
+        heapq.heappush(open_list, (f_new, g_new, neighbour, path + [neighbour]))
+  return None, float("inf")
+graph = {"A": [("B", 1), ("C", 3)],"B": [("D", 1), ("E", 5)],"C": [("F", 2)],"D": [("G", 2)],"E": [("G", 1)],"F": [("G", 2)],"G": [],
+}
+heuristic = {"A": 7, "B": 6, "C": 5, "D": 4, "E": 2, "F": 1, "G": 0}
+path, cost = astar("A", "G", graph, heuristic)
+print("Shortest path:", path)
+print("Total cost:", cost)
+
+Prg7
+import difflib
+import tkinter as tk
+response={
+    "Hii":"Helloo!How can I help you?",
+    "Helloo":"Hi there what can i do for u only for u",
+    "How r you":"I'm not doing well",
+    "What is your name":"I am a bot",
+    "who made u":"I was made by Devika",
+    "Help":"I am always there for u ",
+    "Bye":"Good night",
+    }
+def get_reply(msg):
+    msg_clean=msg.lower().strip()
+    matches=difflib.get_close_matches(msg_clean,response.keys(),n=1,cutoff=0.4)
+    if matches:
+        return response[matches[0]]
+    return "Sorry!I cant reply"
+def send():
+    msg=entry.get()
+    if msg:
+        chat.insert(tk.END,"you:"+msg+"\n")
+        entry.delete(0,tk.END)
+        try:
+            reply=get_reply(msg)
+            chat.insert(tk.END,"Bot:"+reply+"\n\n")
+        except Exception as e:
+            chat.insert(tk.END,"Error"+str(e)+"\n")
+root=tk.Tk()
+root.title("Simple chatbot")
+root.geometry("400x400")
+chat=tk.Text(root,height=20,width=45)
+chat.pack(pady=10)
+entry=tk.Entry(root,width=35)
+entry.pack(pady=5)
+tk.Button(root,text="send",command=send).pack()
+root.mainloop()
+
+Prg8
+import pandas as pd
+data={'name':['meenu','sanju','sachu','devu','barath'],'age':['22','22','18','20','25'],'rollno':['1','2','3','4','5']}
+df=pd.DataFrame(data)
+print(df)
+data=pd.read_csv("Z:\cl bs\data2.csv")
+print(data)
+data=pd.read_excel("Z:\cl bs\data1.xlsx")
+print(data)
+data=pd.read_csv("Z:\cl bs\data2.csv")
+print(data.head())
+print(data.tail())
+import seaborn as sns
+print(sns.get_dataset_names())
+iris=sns.load_dataset('iris')
+print(iris.head())
+mpg=pd.read_csv("https://raw.githubusercontent.com/mwaskom/seaborn-data/master/mpg.csv")
+print(mpg.head())
+
+Prg9
+import pandas as pd
+import numpy as np
+import statistics as stat
+data=pd.read_excel("Z:\cl bs\marks.xlsx")
+print(data)
+column_name='total'
+data_column=data[column_name]
+mean=np.mean(data_column)
+median=np.median(data_column)
+mode=stat.mode(data_column)
+variance=np.var(data_column)
+std_dev=np.std(data_column)
+print(f"Mean: {mean}")
+print(f"Median: {median}")
+print(f"Mode: {mode}")
+print(f"Variance: {variance}")
+print(f"Derviation: {std_dev}")
+
+Prg10:
+import pandas as pd
+data1=pd.read_excel('student.xlsx',sheet_name='data1')
+data2=pd.read_excel('student.xlsx',sheet_name='data2')
+print(data1)
+print(data2)
+long_data=pd.melt(
+    data1,
+    id_vars=['ID','Name','Age'],
+    value_vars=['Score1','Score2'],
+    var_name='Subject',
+    value_name='Score'
+)
+print("Long format data:")
+print(long_data)
+
+wide_data=long_data.pivot(
+    index=['ID','Name','Age'],
+    columns='Subject',
+    values='Score'
+).reset_index()
+wide_data.columns.name=None
+print("\nWide format data")
+print(wide_data)
+
+filtered_data=data1[(data1['Age']>25)&(data1['Score1']>80)]
+print("\nFiltered data")
+print(filtered_data)
+merged_data=pd.merge(data1,data2,on="ID",how="left",suffixes=('','.y'))                                                
+print("\nMerge data:")
+print(merged_data)
+merged_data['Age']=merged_data['Age'].fillna(merged_data['Age'].median())
+merged_data['Score2']=merged_data['Score2'].fillna(merged_data['Score2'].median())
+merged_data['Score2.y']=merged_data['Score2.y'].fillna(merged_data['Score2.y'].median())
+print("Data after handling missing values:")
+print(merged_data)
+cleaned_data=merged_data.dropna()
+print("Cleaned data")
+print(cleaned_data)
+
+Prg11
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+tips=sns.load_dataset("tips")
+x=tips[["total_bill"]]
+y=tips["tip"]
+model=LinearRegression().fit(x,y)
+sns.regplot(x="total_bill",y="tip",data=tips,line_kws={"color":"blue"})
+plt.show()
